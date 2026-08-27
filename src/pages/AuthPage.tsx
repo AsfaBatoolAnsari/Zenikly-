@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import DriftWall, { type DriftWallItem } from '../components/DriftWall';
 import { img, modelIds, products } from '../data/products';
+import { useGoHome } from '../context/SplashContext';
 
 type Tab = 'login' | 'signup';
 
@@ -14,6 +15,7 @@ const driftItems: DriftWallItem[] = [
 
 export default function AuthPage() {
   const navigate = useNavigate();
+  const goHome = useGoHome();
   const location = useLocation();
   const { login, signup } = useAuth();
   const [tab, setTab] = useState<Tab>(location.pathname === '/signup' ? 'signup' : 'login');
@@ -59,7 +61,7 @@ export default function AuthPage() {
         padding: '48px 24px',
       }}
     >
-      <div onClick={() => navigate('/')} style={{ position: 'fixed', top: 28, left: 32, zIndex: 3, fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: 20, letterSpacing: '.14em', color: '#fff', cursor: 'pointer' }}>
+      <div onClick={goHome} style={{ position: 'fixed', top: 28, left: 32, zIndex: 3, fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: 20, letterSpacing: '.14em', color: '#fff', cursor: 'pointer' }}>
         ZENIKLY
       </div>
 

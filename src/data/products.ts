@@ -97,21 +97,21 @@ export const products: Product[] = [
     occasions: ['Dinner', 'Date Night', 'Wedding'], styles: ['Elegant', 'Luxe'], colorFamily: ['Black', 'Neutral'],
   },
   {
-    id: 'draped-midi-dress', name: 'Draped Midi Dress', category: 'Dresses', price: 176, rating: 4.7,
+    id: 'draped-midi-dress', name: 'Draped Midi Dress', category: 'Dresses', price: 176, rating: 4.7, tag: 'NEW',
     img: u(dressIds[1]), gallery: [dressIds[1], dressIds[0]].map((i) => u(i, 700)),
     colors: [{ name: 'Slate', hex: '#5B5E68' }, { name: 'Black', hex: '#111111' }],
     description: 'Soft draped midi with a fitted waist — equally at home at the office or dinner.',
     occasions: ['Office', 'Dinner'], styles: ['Classic', 'Elegant'], colorFamily: ['Neutral', 'Black'],
   },
   {
-    id: 'pointed-leather-heels', name: 'Pointed Leather Heels', category: 'Shoes', price: 165, rating: 4.7,
+    id: 'pointed-leather-heels', name: 'Pointed Leather Heels', category: 'Shoes', price: 165, rating: 4.7, tag: 'BEST SELLER',
     img: u(heelIds[0]), gallery: [heelIds[0], heelIds[1]].map((i) => u(i, 700)),
     colors: [{ name: 'Black', hex: '#111111' }, { name: 'Tan', hex: '#B79B7E' }],
     description: 'A sculpted point-toe pump in supple leather with a comfort-balanced heel.',
     occasions: ['Dinner', 'Office', 'Wedding'], styles: ['Elegant', 'Classic'], colorFamily: ['Black', 'Brown'],
   },
   {
-    id: 'strappy-block-heels', name: 'Strappy Block Heels', category: 'Shoes', price: 158, rating: 4.7,
+    id: 'strappy-block-heels', name: 'Strappy Block Heels', category: 'Shoes', price: 158, rating: 4.7, tag: 'NEW',
     img: u(heelIds[1]), gallery: [heelIds[1], heelIds[0]].map((i) => u(i, 700)),
     colors: [{ name: 'Black', hex: '#111111' }],
     description: 'Strappy block heel built for all-day wear without giving up the silhouette.',
@@ -132,7 +132,7 @@ export const products: Product[] = [
     occasions: ['Travel', 'Daily Wear'], styles: ['Minimal', 'Trendy'], colorFamily: ['Neutral', 'Brown'],
   },
   {
-    id: 'gold-layered-necklace', name: 'Gold Layered Necklace', category: 'Jewelry', price: 92, rating: 4.8,
+    id: 'gold-layered-necklace', name: 'Gold Layered Necklace', category: 'Jewelry', price: 92, rating: 4.8, tag: 'BEST SELLER',
     img: u(jewelIds[0]), gallery: [jewelIds[0], jewelIds[1]].map((i) => u(i, 700)),
     colors: [{ name: 'Gold', hex: '#C9A24B' }],
     description: 'A trio of layered gold-plated chains that dress up any neckline.',

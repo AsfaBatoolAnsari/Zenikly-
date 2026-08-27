@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { byId, products } from '../data/products';
+import { useGoHome } from '../context/SplashContext';
 
 const detailFeatures = [
   {
@@ -62,6 +63,7 @@ const faqData = [
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goHome = useGoHome();
   const { add } = useCart();
   const product = id ? byId(id) : undefined;
 
@@ -85,7 +87,7 @@ export default function ProductDetail() {
   return (
     <main className="page-enter z-container" style={{ padding: '32px 40px 90px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#6F7177', marginBottom: 24 }}>
-        <span onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>Home</span><span>/</span>
+        <span onClick={goHome} style={{ cursor: 'pointer' }}>Home</span><span>/</span>
         <span onClick={() => navigate(`/shop?category=${product.category}`)} style={{ cursor: 'pointer' }}>{product.category}</span><span>/</span>
         <span style={{ color: '#111' }}>{product.name}</span>
       </div>

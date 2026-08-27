@@ -1,14 +1,20 @@
-import { products, categories, type Product } from '../data/products';
+import { products, categories, img, type Product } from '../data/products';
 
 const occasions = ['Daily Wear', 'Office', 'Dinner', 'Wedding', 'Date Night', 'Travel'];
 const styleOpts = ['Minimal', 'Elegant', 'Classic', 'Trendy', 'Luxe'];
 
-const newArrivals = products.filter((p) => p.tag === 'NEW').slice(0, 3);
-const bestSellers = products.filter((p) => p.tag === 'BEST SELLER').slice(0, 3);
+const newArrivals = products.filter((p) => p.tag === 'NEW').slice(0, 4);
+const bestSellers = products.filter((p) => p.tag === 'BEST SELLER').slice(0, 4);
 const bagsFeatured = products.filter((p) => p.category === 'Bags').slice(0, 2);
 const shoesFeatured = products.filter((p) => p.category === 'Shoes').slice(0, 2);
 const jewelryFeatured = products.filter((p) => p.category === 'Jewelry').slice(0, 2);
 const findCatImg = (name: string) => categories.find((c) => c.name === name)?.img;
+
+const genderFeaturedImages: Record<string, { newIn: string | undefined; bestSellers: string | undefined }> = {
+  Women: { newIn: findCatImg('New In'), bestSellers: findCatImg('Bags') },
+  Men: { newIn: img('1617137968427-85924c800a22', 700), bestSellers: img('1473188588951-666fce8e7c68', 700) },
+  Kids: { newIn: img('1590480598135-3be152c87913', 700), bestSellers: img('1622218286192-95f6a20083c7', 700) },
+};
 
 type MegaMenuContent = {
   columns?: { title: string; links: { label: string; to: string }[] }[];
@@ -19,33 +25,36 @@ type MegaMenuContent = {
   note?: string;
 };
 
-export const megaMenus: Record<string, MegaMenuContent> = {
-  Women: {
+function makeGenderShopContent(gender: string): MegaMenuContent {
+  return {
     columns: [
       {
         title: 'Shop by Category',
         links: [
-          { label: 'Dresses', to: '/shop?category=Dresses' },
-          { label: 'Bags', to: '/shop?category=Bags' },
-          { label: 'Shoes', to: '/shop?category=Shoes' },
-          { label: 'Outerwear', to: '/shop?category=Outerwear' },
-          { label: 'Jewelry', to: '/shop?category=Jewelry' },
-          { label: 'Shop All', to: '/shop' },
+          { label: 'Dresses', to: `/shop?category=Dresses&gender=${gender}` },
+          { label: 'Bags', to: `/shop?category=Bags&gender=${gender}` },
+          { label: 'Shoes', to: `/shop?category=Shoes&gender=${gender}` },
+          { label: 'Outerwear', to: `/shop?category=Outerwear&gender=${gender}` },
+          { label: 'Jewelry', to: `/shop?category=Jewelry&gender=${gender}` },
+          { label: 'Shop All', to: `/shop?gender=${gender}` },
         ],
       },
       {
         title: 'Shop by Occasion',
-        links: occasions.map((o) => ({ label: o, to: `/shop?occasion=${encodeURIComponent(o)}` })),
+        links: occasions.map((o) => ({ label: o, to: `/shop?occasion=${encodeURIComponent(o)}&gender=${gender}` })),
       },
     ],
     featuredTiles: [
-      { label: 'New In', sub: 'Just dropped', img: findCatImg('New In'), to: '/shop' },
-      { label: 'Best Sellers', sub: 'Customer favorites', img: findCatImg('Bags'), to: '/shop' },
+      { label: 'New In', sub: 'Just dropped', img: genderFeaturedImages[gender]?.newIn, to: `/shop?gender=${gender}` },
+      { label: 'Best Sellers', sub: 'Customer favorites', img: genderFeaturedImages[gender]?.bestSellers, to: `/shop?gender=${gender}` },
     ],
-  },
-  Men: {
-    note: "Menswear is launching soon. In the meantime, try our AI stylist or explore the full women's edit.",
-  },
+  };
+}
+
+export const megaMenus: Record<string, MegaMenuContent> = {
+  Women: makeGenderShopContent('Women'),
+  Men: makeGenderShopContent('Men'),
+  Kids: makeGenderShopContent('Kids'),
   'New In': {
     heading: 'Fresh Arrivals',
     featuredProducts: newArrivals,

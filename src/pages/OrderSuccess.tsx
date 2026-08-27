@@ -25,7 +25,7 @@ export default function OrderSuccess() {
   ];
 
   return (
-    <main className="page-enter" style={{ maxWidth: 760, margin: '0 auto', padding: '64px 40px 90px', textAlign: 'center' }}>
+    <main className="page-enter z-container" style={{ maxWidth: 760, margin: '0 auto', padding: '64px 40px 90px', textAlign: 'center' }}>
       <div style={{ width: 84, height: 84, borderRadius: '50%', background: 'linear-gradient(135deg,#1A1A1D,#4A0F2C 30%,#C41E5C 55%,#E0407D 78%,#FF8FB8 160%)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 26px', animation: 'zpop .5s ease' }}>
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
       </div>

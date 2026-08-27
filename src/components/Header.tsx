@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useGoHome } from '../context/SplashContext';
 import { megaMenus, MegaMenuPanel } from './NavMegaMenu';
 
-const navLinks = ['Women', 'Men', 'New In', 'Best Sellers', 'Bags', 'Shoes', 'Accessories'];
+const navLinks = ['Women', 'Men', 'Kids', 'New In', 'Best Sellers', 'Bags', 'Shoes', 'Accessories'];
 
 export default function Header() {
   const navigate = useNavigate();
+  const goHome = useGoHome();
   const { count } = useCart();
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,20 +55,27 @@ export default function Header() {
 
   return (
     <div ref={wrapperRef} style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 60 }}>
-      <div style={{ background: '#111111', color: '#fff', fontSize: 12.5, letterSpacing: '.04em', textAlign: 'center', padding: '10px 16px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30, fontWeight: 500, flexWrap: 'wrap' }}>
-        <span>Free shipping on orders over $150</span>
-        <span style={{ opacity: 0.35 }}>/</span>
-        <span>New arrivals just dropped</span>
-        <span style={{ opacity: 0.35 }}>/</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-          <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'linear-gradient(135deg,#fff,#FF8FB8)' }} />
-          AI styling now available
-        </span>
+      <div className="announce-bar">
+        <div className="announce-bar__track">
+          {[0, 1].map((i) => (
+            <span className="announce-bar__group" key={i} aria-hidden={i === 1}>
+              <span>Free shipping on orders over $150</span>
+              <span className="announce-bar__dot">/</span>
+              <span>New arrivals just dropped</span>
+              <span className="announce-bar__dot">/</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'linear-gradient(135deg,#fff,#FF8FB8)' }} />
+                AI styling now available
+              </span>
+              <span className="announce-bar__dot">/</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       <header style={{ position: 'relative', background: 'rgba(255,255,255,.9)', backdropFilter: 'blur(14px)', borderBottom: '1px solid #E5E5E8' }}>
         <div className="z-container-wide" style={{ height: 74, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
-          <div onClick={() => navigate('/')} style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: 23, letterSpacing: '.14em', cursor: 'pointer', flexShrink: 0 }}>
+          <div onClick={goHome} style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontWeight: 800, fontSize: 23, letterSpacing: '.14em', cursor: 'pointer', flexShrink: 0 }}>
             ZENIKLY
           </div>
           <nav className="desktop-nav" style={{ display: 'flex', gap: 24, fontSize: 13.5, fontWeight: 500, color: '#3a3a3d', flexWrap: 'nowrap' }}>
@@ -90,8 +99,8 @@ export default function Header() {
             <span onClick={() => goTo('/ai')} className="hoverable nav-link" style={{ cursor: 'pointer', fontWeight: 600, color: '#111111' }}>AI Stylist</span>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0 }}>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6" style={{ cursor: 'pointer' }}><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6" style={{ cursor: 'pointer' }}><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z" /></svg>
+            <svg className="header-icon-optional" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6" style={{ cursor: 'pointer' }}><circle cx="11" cy="11" r="7" /><line x1="16.5" y1="16.5" x2="21" y2="21" /></svg>
+            <svg className="header-icon-optional" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6" style={{ cursor: 'pointer' }}><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z" /></svg>
             <div onClick={() => navigate('/cart')} style={{ position: 'relative', cursor: 'pointer' }}>
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6"><path d="M6 8h12l-1 12H7L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
               <span style={{ position: 'absolute', top: -7, right: -9, background: '#1A1A1D', color: '#fff', fontSize: 10, fontWeight: 700, minWidth: 16, height: 16, borderRadius: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px' }}>{count}</span>
@@ -99,7 +108,7 @@ export default function Header() {
             <svg onClick={() => navigate(user ? '/account' : '/login')} width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.6" style={{ cursor: 'pointer' }}><circle cx="12" cy="8" r="3.4" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg>
             <button
               onClick={() => navigate('/ai')}
-              className="hoverable"
+              className="hoverable header-ask-ai"
               style={{ background: 'linear-gradient(135deg,#1A1A1D 0%,#4A0F2C 30%,#C41E5C 55%,#E0407D 78%,#FF8FB8 130%)', color: '#fff', border: 'none', borderRadius: 0, padding: '10px 16px', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 7 }}
             >
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#fff', boxShadow: '0 0 8px #fff' }} />

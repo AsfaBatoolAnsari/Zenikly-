@@ -52,6 +52,16 @@ h1, h2, h3, p { margin: 0; }
 
 .hoverable { transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease, opacity .18s ease; }
 
+.announce-bar { background: #111111; color: #fff; overflow: hidden; padding: 10px 0; }
+.announce-bar__track { display: flex; width: max-content; animation: announce-scroll 24s linear infinite; }
+.announce-bar__group { display: flex; align-items: center; gap: 30px; padding-right: 30px; white-space: nowrap; font-size: 12.5px; letter-spacing: .04em; font-weight: 500; flex-shrink: 0; }
+.announce-bar__dot { opacity: .35; }
+.announce-bar:hover .announce-bar__track { animation-play-state: paused; }
+@keyframes announce-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .announce-bar__track { animation: none; }
+}
+
 .nav-link { position: relative; padding-bottom: 6px; }
 .nav-link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: linear-gradient(90deg,#C41E5C,#FF8FB8); transition: right .28s cubic-bezier(.22,1,.36,1); }
 .nav-link:hover { color: #111 !important; }
@@ -124,7 +134,7 @@ button:active:not(:disabled) {
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
 
 @media (max-width: 1024px) {
-  .z-container, .z-container-wide { padding: 0 28px; }
+  .z-container, .z-container-wide { padding-left: 28px !important; padding-right: 28px !important; }
   .desktop-nav { display: none !important; }
   .mobile-nav-toggle { display: inline-flex !important; }
   .grid-6 { grid-template-columns: repeat(3, 1fr); }
@@ -135,10 +145,19 @@ button:active:not(:disabled) {
 }
 
 @media (max-width: 640px) {
-  .z-container, .z-container-wide { padding: 0 18px; }
+  .z-container, .z-container-wide { padding-left: 18px !important; padding-right: 18px !important; }
   .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr; gap: 14px; }
   .grid-6 { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
+  .usp-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; padding: 18px !important; }
+  .usp-card__bar { display: none; }
+  .usp-card__icon { grid-row: span 2; margin-bottom: 0 !important; }
   h1 { font-size: 34px !important; line-height: 1.12 !important; }
   h2 { font-size: 26px !important; }
+}
+
+@media (max-width: 480px) {
+  .header-icon-optional { display: none !important; }
+  .header-ask-ai { display: none !important; }
 }

@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { products, type Product } from '../data/products';
 import { BUDGET_RANGES } from '../types/ai';
+import { useGoHome } from '../context/SplashContext';
 
 const allCategories: (Product['category'] | 'All')[] = ['All', 'Bags', 'Dresses', 'Shoes', 'Outerwear', 'Jewelry'];
 const sortOptions = ['Recommended', 'Price: Low to High', 'Price: High to Low', 'Top Rated'];
@@ -13,11 +14,15 @@ const filterGroups: { name: 'Price' | 'Occasion' | 'Style'; opts: string[] }[] =
   { name: 'Style', opts: ['Minimal', 'Elegant', 'Classic', 'Trendy', 'Luxe'] },
 ];
 
+const possessive = (g: string) => (g === 'Kids' ? "Kids'" : `${g}'s`);
+
 export default function Listing() {
   const navigate = useNavigate();
+  const goHome = useGoHome();
   const [params, setParams] = useSearchParams();
   const [sort, setSort] = useState('Recommended');
   const category = (params.get('category') as Product['category'] | null) || 'All';
+  const gender = params.get('gender');
 
   const [selected, setSelected] = useState<{ Price: string[]; Occasion: string[]; Style: string[] }>(() => ({
     Price: [],
@@ -67,15 +72,23 @@ export default function Listing() {
 
   const setCategory = (c: string) => {
     if (c === 'All') { params.delete('category'); setParams(params); }
-    else setParams({ category: c });
+    else setParams(gender ? { category: c, gender } : { category: c });
   };
 
   return (
-    <main className="page-enter" style={{ maxWidth: 1320, margin: '0 auto', padding: '36px 40px 90px' }}>
+    <main className="page-enter z-container" style={{ maxWidth: 1320, margin: '0 auto', padding: '36px 40px 90px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#6F7177', marginBottom: 18 }}>
-        <span onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>Home</span><span>/</span><span style={{ color: '#111' }}>{category === 'All' ? 'Shop' : category}</span>
+        <span onClick={goHome} style={{ cursor: 'pointer' }}>Home</span><span>/</span>
+        {gender && (
+          <>
+            <span onClick={() => navigate(`/shop?gender=${gender}`)} style={{ cursor: 'pointer' }}>{gender}</span><span>/</span>
+          </>
+        )}
+        <span style={{ color: '#111' }}>{category === 'All' ? 'Shop' : category}</span>
       </div>
-      <h1 style={{ fontFamily: "'Plus Jakarta Sans'", fontWeight: 800, fontSize: 40, letterSpacing: '-.02em', marginBottom: 8 }}>{category === 'All' ? 'Shop All' : category}</h1>
+      <h1 style={{ fontFamily: "'Plus Jakarta Sans'", fontWeight: 800, fontSize: 40, letterSpacing: '-.02em', marginBottom: 8 }}>
+        {gender ? `${possessive(gender)} ${category === 'All' ? 'Shop' : category}` : (category === 'All' ? 'Shop All' : category)}
+      </h1>
       <p style={{ fontSize: 16, color: '#6F7177', marginBottom: 24, maxWidth: 560 }}>Explore premium pieces curated for everyday elegance and modern styling.</p>
 
       <div style={{ background: 'linear-gradient(135deg,#1A1A1D 0%,#4A0F2C 30%,#C41E5C 55%,#E0407D 78%,#FF8FB8 150%)', borderRadius: 0, padding: '20px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, marginBottom: 32, color: '#fff', flexWrap: 'wrap' }}>

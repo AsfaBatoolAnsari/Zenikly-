@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { byId } from '../../data/products';
+import { useGoHome } from '../../context/SplashContext';
 
 const introInfo = [
   { icon: '%', title: 'AI Match Scoring', text: 'See how well each item fits your profile.' },
@@ -16,11 +17,12 @@ const previewIds: [string, string][] = [
 
 export default function AiIntro() {
   const navigate = useNavigate();
+  const goHome = useGoHome();
 
   return (
     <main className="page-enter z-container" style={{ padding: '56px 40px 90px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#6F7177', marginBottom: 28 }}>
-        <span onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>Home</span><span>/</span><span style={{ color: '#111' }}>AI Stylist</span>
+        <span onClick={goHome} style={{ cursor: 'pointer' }}>Home</span><span>/</span><span style={{ color: '#111' }}>AI Stylist</span>
       </div>
       <div className="split-hero" style={{ gridTemplateColumns: '1.05fr 1fr', alignItems: 'stretch' }}>
         <div style={{ background: 'radial-gradient(120% 80% at 82% -8%,rgba(224,64,125,.34),transparent 55%),linear-gradient(135deg,#1A1A1D 0%,#4A0F2C 30%,#C41E5C 55%,#E0407D 78%,#FF8FB8 140%)', borderRadius: 0, padding: '52px 48px', color: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'center', boxShadow: 'inset 0 1px 0 rgba(224,64,125,.45)' }}>

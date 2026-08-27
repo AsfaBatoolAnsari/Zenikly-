@@ -1,7 +1,34 @@
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import TextLoop from '../components/TextLoop';
-import { byId, categories, editorial, modelIds, testimonials, img } from '../data/products';
+import { byId, categories, editorial, modelIds, products, testimonials, img } from '../data/products';
+
+const previewGenders = ['Women', 'Men', 'Kids'] as const;
+const previewOccasions = ['Dinner', 'Office', 'Travel'];
+const previewCategories: Array<'Dresses' | 'Bags' | 'Shoes' | 'Jewelry'> = ['Dresses', 'Bags', 'Shoes', 'Jewelry'];
+const previewMatches = [98, 95, 91, 88];
+
+function pickPreviewProducts(occasion: string) {
+  return previewCategories.map((cat) => {
+    const inCat = products.filter((p) => p.category === cat);
+    const match = inCat.find((p) => p.occasions.includes(occasion)) ?? inCat[0];
+    return { id: match.id, name: match.name, price: match.price, img: match.img };
+  });
+}
+
+const menPreviewItems = [
+  { name: 'Tailored Suit Jacket', price: 245, img: img('1617137968427-85924c800a22', 700) },
+  { name: 'Leather Satchel Bag', price: 210, img: img('1473188588951-666fce8e7c68', 700) },
+  { name: 'Classic Sneakers', price: 128, img: img('1542291026-7eec264c27ff', 700) },
+  { name: 'Steel Chronograph Watch', price: 189, img: img('1547996160-81dfa63595aa', 700) },
+];
+const kidsPreviewItems = [
+  { name: 'Everyday Zip Jacket', price: 58, img: img('1596870230751-ebdfce98ec42', 700) },
+  { name: 'Floral Sun Set', price: 42, img: img('1590480598135-3be152c87913', 700) },
+  { name: 'Playful Polka Blouse', price: 36, img: img('1518831959646-742c3a14ebf7', 700) },
+  { name: 'Everyday Essentials Set', price: 49, img: img('1622218286192-95f6a20083c7', 700) },
+];
 
 const heroTrust = ['Personalized AI Picks', 'Premium Quality', 'Secure Checkout', 'Fast Delivery'];
 const usps = [
@@ -62,6 +89,14 @@ const categoryParam = (name: string) => categoryParamMap[name] ?? '';
 
 export default function Home() {
   const navigate = useNavigate();
+  const [previewGender, setPreviewGender] = useState<(typeof previewGenders)[number]>('Women');
+  const [previewOccasion, setPreviewOccasion] = useState(previewOccasions[0]);
+  const previewProducts = useMemo(() => {
+    if (previewGender === 'Men') return menPreviewItems;
+    if (previewGender === 'Kids') return kidsPreviewItems;
+    return pickPreviewProducts(previewOccasion);
+  }, [previewGender, previewOccasion]);
+  const previewTotal = previewProducts.reduce((sum, p) => sum + (p?.price ?? 0), 0);
 
   return (
     <main className="page-enter">
@@ -179,23 +214,52 @@ export default function Home() {
       <section style={{ background: 'radial-gradient(120% 90% at 84% -12%,rgba(224,64,125,.32),transparent 56%),linear-gradient(135deg,#1A1A1D 0%,#4A0F2C 30%,#C41E5C 55%,#E0407D 78%,#FF8FB8 135%)', color: '#fff', boxShadow: 'inset 0 1px 0 rgba(224,64,125,.4)' }}>
         <div className="z-container split-even" style={{ padding: '84px 40px', gridTemplateColumns: '1fr 1.1fr' }}>
           <div style={{ background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.16)', borderRadius: 0, padding: 24, backdropFilter: 'blur(8px)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
               <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#fff', boxShadow: '0 0 12px #fff' }} />
               <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.05em' }}>ZENIKLY AI</span>
             </div>
+            <div style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
+              {previewGenders.map((g) => (
+                <span
+                  key={g}
+                  onClick={() => setPreviewGender(g)}
+                  className="hoverable"
+                  style={{ cursor: 'pointer', fontSize: 12, fontWeight: 700, letterSpacing: '.04em', paddingBottom: 6, borderBottom: previewGender === g ? '2px solid #fff' : '2px solid transparent', color: previewGender === g ? '#fff' : 'rgba(255,255,255,.55)' }}
+                >
+                  {g.toUpperCase()}
+                </span>
+              ))}
+            </div>
             <div style={{ background: 'rgba(255,255,255,.08)', borderRadius: 0, padding: '14px 16px', fontSize: 14, marginBottom: 12, maxWidth: '80%' }}>What's the occasion?</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 18 }}>
-              <span style={{ background: '#fff', color: '#111', borderRadius: 0, padding: '8px 14px', fontSize: 13, fontWeight: 600 }}>Dinner</span>
-              <span style={{ border: '1px solid rgba(255,255,255,.3)', borderRadius: 0, padding: '8px 14px', fontSize: 13 }}>Office</span>
-              <span style={{ border: '1px solid rgba(255,255,255,.3)', borderRadius: 0, padding: '8px 14px', fontSize: 13 }}>Travel</span>
+              {previewOccasions.map((o) => (
+                <span
+                  key={o}
+                  onClick={() => setPreviewOccasion(o)}
+                  className="hoverable"
+                  style={{ cursor: 'pointer', background: previewOccasion === o ? '#fff' : 'transparent', color: previewOccasion === o ? '#111' : '#fff', border: previewOccasion === o ? 'none' : '1px solid rgba(255,255,255,.3)', borderRadius: 0, padding: '8px 14px', fontSize: 13, fontWeight: previewOccasion === o ? 600 : 500 }}
+                >
+                  {o}
+                </span>
+              ))}
             </div>
-            <div style={{ display: 'flex', gap: 12 }}>
-              {[byId('quilted-crossbody-bag'), byId('pointed-leather-heels')].map((p, idx) => p && (
-                <div key={p.id} style={{ flex: 1, background: 'rgba(255,255,255,.95)', borderRadius: 0, overflow: 'hidden' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
+              {previewProducts.map((p, idx) => p && (
+                <div key={p.name} onClick={() => 'id' in p && navigate(`/product/${p.id}`)} className="hoverable" style={{ cursor: 'id' in p ? 'pointer' : 'default', background: 'rgba(255,255,255,.95)', borderRadius: 0, overflow: 'hidden' }}>
                   <div style={{ aspectRatio: '1', background: '#E5E5E8' }}><div style={{ width: '100%', height: '100%', backgroundImage: `url('${p.img}')`, backgroundSize: 'cover', backgroundPosition: 'center' }} /></div>
-                  <div style={{ padding: 8, color: '#111' }}><div style={{ fontSize: 11, fontWeight: 700 }}>{idx === 0 ? '98' : '94'}% match</div></div>
+                  <div style={{ padding: '8px 9px', color: '#111' }}>
+                    <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: 10.5, color: '#6F7177' }}>${p.price}</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: '#C41E5C' }}>{previewMatches[idx]}%</span>
+                    </div>
+                  </div>
                 </div>
               ))}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,.16)', paddingTop: 14 }}>
+              <span style={{ fontSize: 12.5, color: 'rgba(255,255,255,.7)' }}>Total for this edit</span>
+              <span style={{ fontSize: 19, fontWeight: 800 }}>${previewTotal}</span>
             </div>
           </div>
           <div>

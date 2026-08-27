@@ -1,11 +1,10 @@
-import { useState } from 'react';
 import { Outlet, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import SplashScreen from './components/SplashScreen';
 import { CartProvider } from './context/CartContext';
 import { AiFlowProvider } from './context/AiFlowContext';
 import { AuthProvider } from './context/AuthContext';
+import { SplashProvider } from './context/SplashContext';
 import Home from './pages/Home';
 import Listing from './pages/Listing';
 import ProductDetail from './pages/ProductDetail';
@@ -32,35 +31,31 @@ function Layout() {
 }
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
-
-  if (showSplash) {
-    return <SplashScreen onDone={() => setShowSplash(false)} />;
-  }
-
   return (
     <AuthProvider>
       <CartProvider>
         <AiFlowProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Listing />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/look" element={<CompleteTheLook />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/success" element={<OrderSuccess />} />
-              <Route path="/ai" element={<AiIntro />} />
-              <Route path="/ai/questions" element={<AiQuestions />} />
-              <Route path="/ai/generating" element={<AiGenerating />} />
-              <Route path="/ai/results" element={<AiResults />} />
-              <Route path="/account" element={<Account />} />
-            </Route>
-            {/* Standalone: no site header/footer, full-bleed animated background */}
-            <Route path="/login" element={<AuthPage />} />
-            <Route path="/signup" element={<AuthPage />} />
-          </Routes>
+          <SplashProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Listing />} />
+                <Route path="/product/:id" element={<ProductDetail />} />
+                <Route path="/look" element={<CompleteTheLook />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/success" element={<OrderSuccess />} />
+                <Route path="/ai" element={<AiIntro />} />
+                <Route path="/ai/questions" element={<AiQuestions />} />
+                <Route path="/ai/generating" element={<AiGenerating />} />
+                <Route path="/ai/results" element={<AiResults />} />
+                <Route path="/account" element={<Account />} />
+              </Route>
+              {/* Standalone: no site header/footer, full-bleed animated background */}
+              <Route path="/login" element={<AuthPage />} />
+              <Route path="/signup" element={<AuthPage />} />
+            </Routes>
+          </SplashProvider>
         </AiFlowProvider>
       </CartProvider>
     </AuthProvider>

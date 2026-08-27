@@ -53,7 +53,7 @@ export default function Checkout() {
   );
 
   return (
-    <main className="page-enter" style={{ maxWidth: 1160, margin: '0 auto', padding: '36px 40px 90px' }}>
+    <main className="page-enter z-container" style={{ maxWidth: 1160, margin: '0 auto', padding: '36px 40px 90px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#6F7177', marginBottom: 24 }}>
         <span onClick={() => navigate('/cart')} style={{ cursor: 'pointer' }}>Bag</span><span>/</span><span style={{ color: '#111' }}>Checkout</span>
       </div>

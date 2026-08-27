@@ -35,7 +35,7 @@ export default function Cart() {
   }
 
   return (
-    <main className="page-enter" style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 40px 90px' }}>
+    <main className="page-enter z-container" style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 40px 90px' }}>
       <h1 style={{ fontFamily: "'Plus Jakarta Sans'", fontWeight: 800, fontSize: 36, letterSpacing: '-.02em', marginBottom: 4 }}>Shopping Bag</h1>
       <p style={{ fontSize: 15, color: '#6F7177', marginBottom: 28 }}>{lines.reduce((a, l) => a + l.qty, 0)} items in your bag</p>
 
